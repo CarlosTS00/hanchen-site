@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import body from '../../content-html/column-ims-integration.html?raw';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="ISO 9001、14001、45001 整合重點｜漢晨顧問" description="三項標準的現況與轉版節奏，以及整合管理系統的五個重點。">
+  <Fragment set:html={body.replaceAll('%BASE%', base)} />
+</Layout>

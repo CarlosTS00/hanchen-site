@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import body from '../../content-html/services-iso-45001.html?raw';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="ISO 45001 職業安全衛生管理系統｜漢晨顧問" description="ISO 45001 職業安全衛生管理系統介紹、條文架構，以及 2027 年版改版動向。">
+  <Fragment set:html={body.replaceAll('%BASE%', base)} />
+</Layout>

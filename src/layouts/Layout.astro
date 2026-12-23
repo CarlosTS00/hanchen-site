@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import { NOINDEX, SHOW_PREVIEW_BANNER, SITE_NAME, COMPANY } from '../config';
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+const strip = (p: string) => p.replace(/\/$/, '');
+const here = strip(path);
+const is = (href: string) => strip(base + href) === here;
+const under = (href: string) => here.startsWith(strip(base + href));
+const nav = [
+  { href: '/', label: '首頁', on: is('/') },
+  { href: '/#services', label: '服務項目', on: under('/services') },
+  { href: '/column/', label: '專欄文章', on: under('/column') },
+  { href: '/about/', label: '關於漢晨', on: under('/about') },
+  { href: '/contact/', label: '聯絡我們', on: under('/contact') },
+];
+---
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  {(NOINDEX || noindex) && <meta name="robots" content="noindex, nofollow">}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content={SITE_NAME}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <link rel="icon" type="image/svg+xml" href={base + '/favicon.svg'}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+  <script is:inline>
+    try { var t = localStorage.getItem('hc-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+</head>
+<body>
+  {SHOW_PREVIEW_BANNER && <div class="preview">預覽版：測試站，聯絡資訊與實績內容待補</div>}
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href={base + '/'}>{SITE_NAME}</a>
+      <nav aria-label="主選單">
+        {nav.map((n) => <a href={base + n.href} aria-current={n.on ? 'page' : undefined}>{n.label}</a>)}
+        <a class="navbtn btn" href={base + '/contact/'}>預約諮詢</a>
+        <button class="link" id="theme" type="button" aria-label="切換亮色或暗色模式">主題：自動</button>
+      </nav>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer><div class="wrap">{COMPANY}｜統編、地址：待補｜<a href={base + '/privacy/'}>隱私權政策</a></div></footer>
+  <script is:inline>
+    (function () {
+      var r = document.documentElement, b = document.getElementById('theme');
+      if (!b) return;
+      var modes = ['auto', 'light', 'dark'], names = { auto: '自動', light: '亮色', dark: '暗色' };
+      var m = Math.max(0, modes.indexOf(r.getAttribute('data-theme') || 'auto'));
+      b.textContent = '主題：' + names[modes[m]];
+      b.addEventListener('click', function () {
+        m = (m + 1) % 3; var k = modes[m];
+        if (k === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', k);
+        try { if (k === 'auto') localStorage.removeItem('hc-theme'); else localStorage.setItem('hc-theme', k); } catch (e) {}
+        b.textContent = '主題：' + names[k];
+      });
+    })();
+  </script>
+</body>
+</html>

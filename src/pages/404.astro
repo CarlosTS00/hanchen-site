@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="找不到頁面｜漢晨顧問" description="找不到這個頁面。" noindex={true}>
+  <section><div class="wrap prose">
+    <h1 style="font-size:clamp(26px,4vw,38px);margin-bottom:14px">找不到這個頁面</h1>
+    <p>網址可能已更改。你可以回到<a href={base + '/'}>首頁</a>，或從<a href={base + '/#services'}>服務項目</a>找起。</p>
+  </div></section>
+</Layout>

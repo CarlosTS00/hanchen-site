@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import body from '../../content-html/services-iatf-16949.html?raw';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="IATF 16949 汽車行業品質管理系統｜漢晨顧問" description="IATF 16949 基本資訊、第二版修訂動向、最新 SI 與 FAQ，以及導入與維持重點。">
+  <Fragment set:html={body.replaceAll('%BASE%', base)} />
+</Layout>

@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import body from '../../content-html/services-iso-14001.html?raw';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="ISO 14001 環境管理系統輔導｜漢晨顧問" description="ISO 14001 環境管理系統介紹，以及 2026 年版的改版重點、轉版時程與因應步驟。">
+  <Fragment set:html={body.replaceAll('%BASE%', base)} />
+</Layout>

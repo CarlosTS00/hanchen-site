@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import body from '../content-html/index.html?raw';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="漢晨顧問｜ISO 輔導與製程優化" description="漢晨顧問協助製造業與科技業建置 ISO 9001、ISO 14001、IATF 16949 管理系統，並以製程優化讓制度落實到生產現場。">
+  <Fragment set:html={body.replaceAll('%BASE%', base)} />
+</Layout>

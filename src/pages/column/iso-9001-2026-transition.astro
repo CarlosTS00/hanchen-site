@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import body from '../../content-html/column-iso-9001-2026-transition.html?raw';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="ISO 9001:2026 改版重點與轉版指南｜漢晨顧問" description="ISO 9001:2026 改了什麼、轉版時程、條文變更對照與因應步驟。">
+  <Fragment set:html={body.replaceAll('%BASE%', base)} />
+</Layout>

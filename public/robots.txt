@@ -1,0 +1,3 @@
+# 測試站：不讓搜尋引擎收錄。正式上線時請改為允許並加入 Sitemap。
+User-agent: *
+Disallow: /

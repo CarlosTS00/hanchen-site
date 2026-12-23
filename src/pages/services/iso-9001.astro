@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import body from '../../content-html/services-iso-9001.html?raw';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="ISO 9001 品質管理系統輔導｜漢晨顧問" description="ISO 9001 品質管理系統的導入、效益與條文架構，以及 2026 年版轉版輔導。">
+  <Fragment set:html={body.replaceAll('%BASE%', base)} />
+</Layout>

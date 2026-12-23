@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import body from '../../content-html/column-index.html?raw';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="專欄文章｜漢晨顧問" description="ISO 管理系統與製程優化的實務觀點、標準改版與轉版資訊。">
+  <Fragment set:html={body.replaceAll('%BASE%', base)} />
+</Layout>
