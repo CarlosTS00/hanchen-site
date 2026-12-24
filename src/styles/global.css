@@ -4,7 +4,7 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A26;--surface:#162434;--ink:#DCE8F2;--text:#D6E0EA;--muted:#9AABBB;--river:#6FB1D0;--dawn:#F0B35A;--dawn-ink:#F0B35A;--line:#2A3D50;--hero1:#0B1622;--hero2:#16324F;--on-hero:#F3F7FA;--sky1:#0B1622;--sky2:#21445F;--glow:rgba(232,163,61,.38);--ridge1:#1C3752;--ridge2:#172B3E;--water:#2B5A7A;--cta-bg:var(--dawn);--cta-text:#0B2A4A;--cta-sub:#0B2A4A;--band:#162434;--hero-bg:#07182A;--sk:#040E18;--w1:#12485B;--w2:#1F6A86;--warm:#1B2A3A}}
 :root[data-theme="dark"]{--bg:#0F1A26;--surface:#162434;--ink:#DCE8F2;--text:#D6E0EA;--muted:#9AABBB;--river:#6FB1D0;--dawn:#F0B35A;--dawn-ink:#F0B35A;--line:#2A3D50;--hero1:#0B1622;--hero2:#16324F;--on-hero:#F3F7FA;--sky1:#0B1622;--sky2:#21445F;--glow:rgba(232,163,61,.38);--ridge1:#1C3752;--ridge2:#172B3E;--water:#2B5A7A;--cta-bg:var(--dawn);--cta-text:#0B2A4A;--cta-sub:#0B2A4A;--band:#162434;--hero-bg:#07182A;--sk:#040E18;--w1:#12485B;--w2:#1F6A86;--warm:#1B2A3A}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+html{scroll-padding-top:calc(88px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.8;font-size:16px}
 a{color:inherit}
@@ -137,3 +137,20 @@ details p{margin:8px 0 0}
 
 .abo{color:#fff;font-weight:400}
 .prose h1{margin-top:0}
+
+.feat.rev .ph{order:2}
+.feat h2{margin-top:0}
+.feat p{font-size:18px;line-height:1.9;color:var(--muted);margin:0 0 16px}
+.posts article{padding:28px 0;border-top:1px solid var(--line)}
+.posts article:last-child{border-bottom:1px solid var(--line)}
+.posts .meta{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.posts h2{font-size:clamp(22px,3vw,28px);margin:0 0 10px;line-height:1.4}
+.posts h2 a{color:var(--ink);text-decoration:none}
+.posts h2 a:hover{color:var(--river);text-decoration:underline}
+.posts article p:not(.meta){margin:0 0 12px;color:var(--text)}
+.posts .more{font-weight:700;color:var(--dawn-ink);text-decoration:none}
+@media (max-width:760px){
+header{position:static}
+html{scroll-padding-top:12px}
+.feat.rev .ph{order:0}
+}
