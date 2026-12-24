@@ -43,11 +43,11 @@
 
 內容檔中的連結請用 `%BASE%/網址/` 格式，例如 `%BASE%/contact/`，這樣放在子路徑（GitHub Pages）也不會壞掉。
 
-目前網址：`/`、`/about/`、`/services/iso-9001/`、`/services/iso-14001/`、`/services/iso-45001/`、`/services/iatf-16949/`、`/services/process-optimization/`（籌備中）、`/column/`、`/column/iso-9001-2026-transition/`、`/column/ims-integration/`、`/contact/`、`/privacy/`（待補）。
+目前網址：`/`、`/about/`、`/services/iso-9001/`、`/services/iso-14001/`、`/services/iso-45001/`、`/services/iatf-16949/`、`/services/process-optimization/`、`/column/`、`/column/iso-9001-2026-transition/`、`/column/ims-integration/`、`/contact/`、`/privacy/`（待補）。
 
 ## 三、已知待辦
 - 電話、Email、LINE、統編、地址皆為「待補」。**地址我已從公開頁面移除**，確認要公開後再補上。
-- 製程優化頁面、隱私權政策頁面為占位頁（已設 noindex）。
+- 隱私權政策頁面為占位頁（已設 noindex）。
 - 聯絡表單尚未加入。
 - 稽核員資格、ISO 14001／45001 內容的條文細項，請取得正式標準後校對。
 
