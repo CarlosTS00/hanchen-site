@@ -1,11 +1,12 @@
 ---
 import '../styles/global.css';
-import { NOINDEX, SHOW_PREVIEW_BANNER, SITE_NAME, COMPANY } from '../config';
+import { NOINDEX, SHOW_PREVIEW_BANNER, SITE_NAME, COMPANY, TAGLINE } from '../config';
 interface Props { title: string; description: string; noindex?: boolean }
 const { title, description, noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
+const ogImage = new URL(base + '/og-image.png', Astro.site).href;
 const strip = (p: string) => p.replace(/\/$/, '');
 const here = strip(path);
 const is = (href: string) => strip(base + href) === here;
@@ -34,6 +35,11 @@ const nav = [
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <link rel="icon" type="image/svg+xml" href={base + '/favicon.svg'}>
+  <link rel="icon" type="image/png" sizes="32x32" href={base + '/favicon-32.png'}>
+  <link rel="apple-touch-icon" href={base + '/apple-touch-icon.png'}>
+  <meta name="theme-color" content="#1F4E6B">
+  <meta property="og:image" content={ogImage}>
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
@@ -45,7 +51,7 @@ const nav = [
   {SHOW_PREVIEW_BANNER && <div class="preview">預覽版：測試站，聯絡資訊與實績內容待補</div>}
   <header>
     <div class="wrap bar">
-      <a class="logo" href={base + '/'}>{SITE_NAME}</a>
+      <a class="logo" href={base + '/'}><svg class="mk" viewBox="20 44 160 112" aria-hidden="true"><path d="M28 54A46 46 0 0 1 28 146V128A28 28 0 0 0 28 72Z" fill="var(--mk-a)"/><path d="M172 54A46 46 0 0 0 172 146V128A28 28 0 0 1 172 72Z" fill="var(--mk-b)"/><circle cx="100" cy="100" r="20" fill="var(--mk-sun)"/></svg><span>{SITE_NAME}</span></a>
       <nav aria-label="主選單">
         {nav.map((n) => <a href={base + n.href} aria-current={n.on ? 'page' : undefined}>{n.label}</a>)}
         <a class="navbtn btn" href={base + '/contact/'}>預約諮詢</a>
@@ -54,7 +60,7 @@ const nav = [
     </div>
   </header>
   <main><slot /></main>
-  <footer><div class="wrap">{COMPANY}｜統編、地址：待補｜<a href={base + '/privacy/'}>隱私權政策</a></div></footer>
+  <footer><div class="wrap foot"><div class="fbrand"><svg class="mk" viewBox="20 44 160 112" aria-hidden="true"><path d="M28 54A46 46 0 0 1 28 146V128A28 28 0 0 0 28 72Z" fill="#FFFFFF"/><path d="M172 54A46 46 0 0 0 172 146V128A28 28 0 0 1 172 72Z" fill="#9FB8C8"/><circle cx="100" cy="100" r="20" fill="#F2B25E"/></svg><div><b>{SITE_NAME}</b><span>{TAGLINE}</span></div></div><div class="fmeta">{COMPANY}｜統編、地址：待補｜<a href={base + '/privacy/'}>隱私權政策</a></div></div></footer>
   <script is:inline>
     (function () {
       var r = document.documentElement, b = document.getElementById('theme');

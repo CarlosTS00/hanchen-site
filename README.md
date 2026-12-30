@@ -45,6 +45,13 @@
 
 目前網址：`/`、`/about/`、`/services/iso-9001/`、`/services/iso-14001/`、`/services/iso-45001/`、`/services/iatf-16949/`、`/services/process-optimization/`、`/column/`、`/column/iso-9001-2026-transition/`、`/column/ims-integration/`、`/contact/`、`/privacy/`（待補）。
 
+## 企業識別（已套用）
+- 色彩：漢水深藍 #1F4E6B、晨曦琥珀 #E39A3B、灰藍水光 #5E7F93、晨霧米白 #F6F1E8、墨色 #22303A（定義在 `src/styles/global.css` 最上方）。
+- 字體：標題用思源宋體 Bold（Noto Serif TC），內文用思源黑體（Noto Sans TC）。
+- 標誌：頁首與頁尾使用內嵌的標誌圖形（`src/layouts/Layout.astro`），原始檔放在 `public/brand/`。
+- 品牌標語「陪伴起步，標準長流。」見 `src/config.ts`。
+- 識別手冊的正式名稱為「漢晨有限公司」，網站目前使用「漢晨顧問有限公司」，請確認後統一。
+
 ## 三、已知待辦
 - 電話、Email、LINE、統編、地址皆為「待補」。**地址我已從公開頁面移除**，確認要公開後再補上。
 - 隱私權政策頁面為占位頁（已設 noindex）。
