@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import body from '../../content-html/news-index.html?raw';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="最新消息｜漢晨顧問" description="ISO 與 IATF 標準的改版說明與最新動態。">
+  <Fragment set:html={body.replaceAll('%BASE%', base)} />
+</Layout>

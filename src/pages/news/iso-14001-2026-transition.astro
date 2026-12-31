@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import body from '../../content-html/news-iso-14001-2026-transition.html?raw';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="ISO 14001:2026 改版重點與轉版指南｜漢晨顧問" description="ISO 14001:2026 改了什麼、轉換期至 2029 年 4 月 30 日的轉版時程與因應步驟。">
+  <Fragment set:html={body.replaceAll('%BASE%', base)} />
+</Layout>

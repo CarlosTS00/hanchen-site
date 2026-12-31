@@ -14,6 +14,7 @@ const under = (href: string) => here.startsWith(strip(base + href));
 const nav = [
   { href: '/', label: '首頁', on: is('/') },
   { href: '/#services', label: '服務項目', on: under('/services') },
+  { href: '/news/', label: '最新消息', on: under('/news') },
   { href: '/column/', label: '專欄文章', on: under('/column') },
   { href: '/about/', label: '關於漢晨', on: under('/about') },
   { href: '/contact/', label: '聯絡我們', on: under('/contact') },

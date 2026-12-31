@@ -43,7 +43,9 @@
 
 內容檔中的連結請用 `%BASE%/網址/` 格式，例如 `%BASE%/contact/`，這樣放在子路徑（GitHub Pages）也不會壞掉。
 
-目前網址：`/`、`/about/`、`/services/iso-9001/`、`/services/iso-14001/`、`/services/iso-45001/`、`/services/iatf-16949/`、`/services/process-optimization/`、`/column/`、`/column/iso-9001-2026-transition/`、`/column/ims-integration/`、`/contact/`、`/privacy/`（待補）。
+目前網址：`/`、`/about/`、`/services/iso-9001/`、`/services/iso-14001/`、`/services/iso-45001/`、`/services/iatf-16949/`、`/services/process-optimization/`、`/news/`（最新消息：各標準的改版說明）、`/news/iso-9001-2026-transition/`、`/news/iso-14001-2026-transition/`、`/news/iso-45001-2027-revision/`、`/news/iatf-16949-revision/`、`/column/`（專欄：深入分析與說明）、`/column/ims-integration/`、`/contact/`、`/privacy/`（待補）。
+
+**內容分工**：服務頁放穩定的介紹；最新消息放改版說明與時效資訊；專欄放深入分析。各服務頁預計加入「產業實績與經驗」，範本在 `src/content-html/_snippet-industry-experience.html`，貼到該頁「常見問題」之前即可（客戶資訊須經同意）。
 
 ## 企業識別（已套用）
 - 色彩：漢水深藍 #1F4E6B、晨曦琥珀 #E39A3B、灰藍水光 #5E7F93、晨霧米白 #F6F1E8、墨色 #22303A（定義在 `src/styles/global.css` 最上方）。

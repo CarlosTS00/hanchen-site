@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import body from '../../content-html/news-iatf-16949-revision.html?raw';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="IATF 16949 第二版修訂動向與最新 SI／FAQ｜漢晨顧問" description="IATF 16949 第二版五大優先主題、規劃時程，以及最新發布的 SI 與 FAQ。">
+  <Fragment set:html={body.replaceAll('%BASE%', base)} />
+</Layout>

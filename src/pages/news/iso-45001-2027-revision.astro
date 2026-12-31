@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import body from '../../content-html/news-iso-45001-2027-revision.html?raw';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="ISO 45001 改版動向：2027 年版草案重點｜漢晨顧問" description="ISO 45001 修訂草案的主要方向、預計發行時程，以及現在可以做的準備。">
+  <Fragment set:html={body.replaceAll('%BASE%', base)} />
+</Layout>
